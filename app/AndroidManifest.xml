@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.flench.stipare"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36" />
+
+    <!-- System settings controls in Configure Device (Dec 30, 2026).
+         Only what those controls need: Wi-Fi state/change, Bluetooth
+         (BLUETOOTH_CONNECT is the Android 12+ runtime one; the older
+         ones are capped at API 30), audio, WRITE_SETTINGS (brightness,
+         auto-rotate, screen timeout — granted in a system screen, not a
+         runtime dialog), and CAMERA (the flashlight). Do Not Disturb
+         needs no manifest permission — its access is granted in a
+         system screen. -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Shizuku (Dec 30, 2026): the Shizuku-powered controls (mobile
+         data, airplane mode, system dark mode, hotspot) need system-
+         level permissions a regular app cannot hold. Shizuku grants
+         them at the shell level (pm grant run as shell through the
+         Shizuku binder). WRITE_SECURE_SETTINGS covers the Settings
+         writes (mobile data, airplane mode, dark mode) — it has the
+         development flag, so pm grant can give it. TETHER_PRIVILEGED
+         covers the hotspot, but it has NO development flag, so pm
+         grant may refuse it; the hotspot toggle then fails gracefully.
+         API_V23 is the Shizuku manager's permission from its provider
+         AAR manifest. All three are declared here because pm grant
+         requires the permission to be declared in the manifest. -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <uses-permission android:name="android.permission.TETHER_PRIVILEGED" />
+    <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
+    <!-- Normal permission (granted at install): lets the hotspot state
+         callback register, so the hotspot toggle reads the real state
+         even if the hotspot was switched in system settings. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <supports-screens
+        android:anyDensity="true"
+        android:smallScreens="true"
+        android:normalScreens="true"
+        android:largeScreens="true"
+        android:xlargeScreens="true" />
+
+    <!-- Lets a launcher query other launchable apps without QUERY_ALL_PACKAGES -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <!-- Modules: makes any app exposing the module Binder service
+             visible to PackageManager queries, even without a launcher icon. -->
+        <intent>
+            <action android:name="com.flench.stipare.MODULE_SERVICE" />
+        </intent>
+        <!-- No Shizuku manager package entry here (Dec 31, 2026):
+             Stipare no longer queries the manager's package at all —
+             detection is by the Shizuku binder, so Shizuku and forks
+             like Sheevery are all found the same way. -->
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:label="@string/app_name"
+        android:theme="@style/StipareDark"
+        android:enableOnBackInvokedCallback="true">
+        <!-- Shizuku provider (Dec 30, 2026): the Shizuku API's binder
+             provider, required by the Shizuku API (v13.1.5) for binder
+             acquisition. Authority is this app's package + ".shizuku".
+             V3_SUPPORT marks this app as supporting the provider-based
+             (v3) binder path. -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="com.flench.stipare.shizuku"
+            android:multiprocess="false"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+        <meta-data android:name="moe.shizuku.client.V3_SUPPORT" android:value="true" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- True black palette: every background is #000000, regardless of
+         system theme. The divider stays a hairline of #222222 so the line
+         itself is still visible against black. -->
+    <color name="stipare_bg">#000000</color>
+    <color name="stipare_surface">#000000</color>
+    <color name="stipare_text">#EDEDED</color>
+    <color name="stipare_subtext">#AAAAAA</color>
+    <color name="stipare_dim">#999999</color>
+    <color name="stipare_divider">#222222</color>
+    <color name="stipare_button">#000000</color>
+    <color name="stipare_accent">#64B5F6</color>
+</resources>

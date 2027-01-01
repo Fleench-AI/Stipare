@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="StipareButton" parent="android:Widget.Material.Button">
+        <item name="android:background">@color/stipare_button</item>
+        <item name="android:textColor">@color/stipare_text</item>
+    </style>
+
+    <style name="StipareCheckBox" parent="android:Widget.Material.CompoundButton.CheckBox">
+        <item name="android:textColor">@color/stipare_text</item>
+    </style>
+
+    <style name="StipareDialog" parent="android:Theme.Material.Dialog">
+        <item name="android:windowBackground">@color/stipare_surface</item>
+        <item name="android:textColorPrimary">@color/stipare_text</item>
+        <item name="android:textColorSecondary">@color/stipare_subtext</item>
+        <item name="android:colorAccent">@color/stipare_accent</item>
+    </style>
+
+    <style name="StipareListView" parent="android:Widget.ListView">
+        <item name="android:divider">@color/stipare_divider</item>
+        <item name="android:dividerHeight">1dp</item>
+    </style>
+
+    <!-- The whole app is dark, regardless of the system theme. -->
+    <style name="StipareDark" parent="android:Theme.Material">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/stipare_bg</item>
+        <item name="android:colorBackground">@color/stipare_bg</item>
+        <item name="android:statusBarColor">@color/stipare_bg</item>
+        <item name="android:navigationBarColor">@color/stipare_bg</item>
+        <item name="android:textColorPrimary">@color/stipare_text</item>
+        <item name="android:textColorSecondary">@color/stipare_subtext</item>
+        <item name="android:colorAccent">@color/stipare_accent</item>
+        <item name="android:colorControlNormal">@color/stipare_dim</item>
+        <item name="android:colorControlActivated">@color/stipare_accent</item>
+        <item name="android:colorButtonNormal">@color/stipare_button</item>
+        <item name="android:buttonStyle">@style/StipareButton</item>
+        <item name="android:checkboxStyle">@style/StipareCheckBox</item>
+        <item name="android:listViewStyle">@style/StipareListView</item>
+        <item name="android:alertDialogTheme">@style/StipareDialog</item>
+    </style>
+</resources>
